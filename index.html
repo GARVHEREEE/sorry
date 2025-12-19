@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --grad: linear-gradient(90deg,#ffb3c6,#cdb4ff);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:white;
+}
+
+/* background glow */
+.bg{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(255,180,200,.15),transparent 40%),
+    radial-gradient(circle at 80% 80%,rgba(200,180,255,.12),transparent 45%);
+  animation: drift 25s linear infinite alternate;
+}
+@keyframes drift{
+  from{transform:scale(1)}
+  to{transform:scale(1.1)}
+}
+
+/* falling emojis */
+.emoji{
+  position:absolute;
+  top:-50px;
+  font-size:24px;
+  animation: fall linear infinite;
+  opacity:0.8;
+}
+@keyframes fall{
+  to{
+    transform: translateY(110vh);
+    opacity:0;
+  }
+}
+
+.container{
+  position:relative;
+  max-width:800px;
+  padding:40px;
+  text-align:center;
+  z-index:2;
+}
+
+.text{
+  font-family:'Playfair Display', serif;
+  font-size:2.1rem;
+  line-height:1.7;
+  opacity:0;
+  background:var(--grad);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 16px rgba(255,180,200,.25);
+  transition:opacity 1.1s ease;
+}
+
+.text.show{
+  opacity:1;
+}
+
+.question{
+  margin-top:30px;
+  font-family:'Inter', sans-serif;
+  font-size:1.4rem;
+  opacity:0;
+  transition:opacity 1.5s ease;
+}
+
+.buttons{
+  margin-top:25px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  opacity:0;
+  transition:opacity 1.5s ease;
+}
+
+button{
+  font-family:'Inter', sans-serif;
+  padding:12px 30px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  font-size:1rem;
+  font-weight:600;
+}
+
+.yes{
+  background:var(--grad);
+  color:#000;
+  box-shadow:0 0 25px rgba(255,180,200,.45);
+}
+
+.no{
+  background:#222;
+  color:white;
+  position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="container">
+  <div class="text" id="text"></div>
+
+  <div class="question" id="question">
+    Will you talk to me?
+  </div>
+
+  <div class="buttons" id="buttons">
+    <button class="yes" onclick="goYes()">Yes 🤍</button>
+    <button class="no" id="noBtn">No</button>
+  </div>
+</div>
+
+<script>
+/* text flow (faster) */
+const lines = [
+  "I know you’re hurt…<br>And I’m the reason.",
+  "I’m truly sorry, from my heart.",
+  "I know I made a mistake, and it hurts me even more knowing that I hurt you.",
+  "You mean so much to me.",
+  "The last thing I ever wanted was to be the reason behind your sadness.",
+  "My feelings for you are pure and real.",
+  "I’m learning, growing, and trying to be better — for you, and for us.",
+  "I promise to put more love, patience, and care into what we share.",
+  "Because your smile means everything to me.",
+  "I’ll do whatever it takes to bring your happiness back.",
+  "Please forgive me.",
+  "I truly love you.",
+  "And I never want to lose you.",
+  "— Your Ru Ru"
+];
+
+let i = 0;
+const text = document.getElementById("text");
+const question = document.getElementById("question");
+const buttons = document.getElementById("buttons");
+
+function nextLine(){
+  if(i < lines.length){
+    text.classList.remove("show");
+    setTimeout(()=>{
+      text.innerHTML = lines[i];
+      text.classList.add("show");
+      i++;
+    },400);
+  } else {
+    clearInterval(loop);
+    setTimeout(()=>question.style.opacity = 1,800);
+    setTimeout(()=>buttons.style.opacity = 1,1600);
+  }
+}
+
+nextLine();
+const loop = setInterval(nextLine,2200);
+
+/* Yes button */
+function goYes(){
+  window.location.href = "https://www.instagram.com/direct/t/17846025953468376/";
+}
+
+/* No button runs away */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter", ()=>{
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+/* falling emojis */
+function createEmoji(symbol){
+  const e = document.createElement("div");
+  e.className = "emoji";
+  e.innerText = symbol;
+  e.style.left = Math.random()*100 + "vw";
+  e.style.animationDuration = (5 + Math.random()*5) + "s";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),10000);
+}
+
+setInterval(()=>createEmoji("💔"),900);
+setInterval(()=>createEmoji("🌹"),1300);
+</script>
+
+</body>
+</html>
