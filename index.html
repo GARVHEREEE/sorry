@@ -120,12 +120,57 @@ button{
   color:white;
   position:relative;
 }
+
+/* 🔊 Click anywhere overlay */
+.audio-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+  cursor:pointer;
+  transition:opacity 1s ease;
+}
+
+.audio-box{
+  font-family:'Playfair Display', serif;
+  font-size:1.8rem;
+  text-align:center;
+  padding:30px 45px;
+  border-radius:20px;
+  background:linear-gradient(135deg,rgba(255,180,200,.15),rgba(200,180,255,.15));
+  backdrop-filter:blur(8px);
+  box-shadow:0 0 40px rgba(255,180,200,.25);
+  animation:pulse 2.5s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+  100%{transform:scale(1)}
+}
 </style>
 </head>
 
 <body>
 
 <div class="bg"></div>
+
+<!-- 🔊 Click to play audio -->
+<div class="audio-overlay" id="audioOverlay">
+  <div class="audio-box">
+    Click anywhere 🤍<br>
+    <span style="font-size:1.1rem;font-family:Inter, sans-serif;opacity:.8">
+      to feel the music
+    </span>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="ishq.mp3" type="audio/mpeg">
+</audio>
 
 <div class="container">
   <div class="text" id="text"></div>
@@ -141,7 +186,17 @@ button{
 </div>
 
 <script>
-/* text flow (faster) */
+/* enable audio on click */
+const overlay = document.getElementById("audioOverlay");
+const music = document.getElementById("bgMusic");
+
+overlay.addEventListener("click", ()=>{
+  music.play();
+  overlay.style.opacity = 0;
+  setTimeout(()=>overlay.remove(),1000);
+});
+
+/* text flow */
 const lines = [
   "I know you’re hurt…<br>And I’m the reason.",
   "I’m truly sorry, from my heart.",
